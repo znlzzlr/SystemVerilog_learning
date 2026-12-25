@@ -1,6 +1,32 @@
 # Simulation & Compilation outputs
+
+#Icarus Verilog
 *.out
-*.vcd
-sim_*
+*.vvp
 *.exe
+sim_*
+
+# Waveform files
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+
+# Verilator
 obj_dir/
+
+# Build outputs
+build/
+
+#macOS
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Editor temporary files
+*.swp
+*.swo
+*~
