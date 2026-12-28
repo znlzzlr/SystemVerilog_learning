@@ -177,6 +177,37 @@ iverilog -g2012 -o adder.vvp adder.sv tb_adder_v3.sv
 vvp adder.vvp
 ```
 
+## GTKWave 파형 분석
+
+대표적인 입력 조합 5개를 선정하여 10ns 간격으로 입력하고,
+GTKWave를 통해 Carry와 Overflow의 동작을 확인하였다.
+
+### 1. Unsigned Decimal
+
+![Unsigned Waveform](images/waveform_unsigned.png)
+
+### 2. Signed Decimal
+
+![Signed Waveform](images/waveform_signed.png)
+
+### 3. 파형 비교 분석
+
+| 시간(ns) | Unsigned 연산 | Signed 연산     | Carry | Overflow |
+|---------:|---------------|-----------------|:-----:|:--------:|
+|   0 ~ 10 | 10 + 20 = 30  | 10 + 20 = 30    |   0   |    0     |
+|  10 ~ 20 | 127 + 1 = 128 | 127 + 1 → -128  |   0   |    1     |
+|  20 ~ 30 | 255 + 1 → 0   | -1 + 1 = 0      |   1   |    0     |
+|  30 ~ 40 | 128 + 128 → 0 | -128 + -128 → 0 |   1   |    1     |
+|  40 ~ 50 | 255 + 255 → 254 | -1 + -1 = -2  |   1   |    0     |
+
+### 4. 분석 결과
+
+- Carry와 Overflow가 서로 독립적으로 발생함을 확인하였다.
+- 동일한 비트 패턴도 Signed와 Unsigned에 따라 다르게 해석된다.
+- GTKWave의 표시 형식을 변경해도 실제 신호 데이터는 변하지 않는다.
+- 조합논리회로이므로 별도의 클럭 없이 입력 변화에 따라 출력이 갱신된다.
+- 사용한 RTL 시뮬레이션에서는 실제 하드웨어의 전파 지연을 모델링하지 않았다.
+
 ## 학습 진행 상황
 
 - [x] 기본 가산기 구현
@@ -185,4 +216,4 @@ vvp adder.vvp
 - [x] Task 기반 테스트벤치 구현
 - [x] Reference Model 구현
 - [x] 전체 입력 조합 전수 검증
-- [ ] GTKWave 파형 분석
+- [x] GTKWave 파형 분석
