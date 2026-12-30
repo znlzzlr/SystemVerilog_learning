@@ -1,4 +1,4 @@
-module seg(
+module seg_proto(
     input logic[3:0] number, 
 
     output logic [6:0] seg
