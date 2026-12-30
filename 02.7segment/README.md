@@ -1,6 +1,6 @@
 # 02. 7세그먼트 디코더
 
-[설계](seg_v1.sv) · [테스트벤치](tb_seg_v1.sv) · [초기 설계](seg_proto.sv) · [초기 테스트벤치](tb_seg_proto%20copy.sv)
+[설계](seg_v1.sv) · [테스트벤치](tb_seg_v1.sv) · [초기 설계](seg_proto.sv) · [초기 테스트벤치](tb_seg_proto.sv)
 
 4비트 입력을 7개 선분의 점등 신호로 변환한다. 출력 순서는 gfedcba이며 숫자 7은 a, b, c, f를 켠다. 10~15는 표시하지 않는다.
 
